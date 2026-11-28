@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { Trophy } from 'lucide-react';
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { ChevronLeft, ChevronRight, Trophy } from 'lucide-react';
 import FadeIn from '../components/FadeIn';
 import { achievements, type Achievement } from '../data';
 
@@ -44,10 +44,10 @@ function Tile({ a, i }: { a: Achievement; i: number }) {
   );
 }
 
-function Row({ items, offsetIndex, transform }: { items: Achievement[]; offsetIndex: number; transform: string }) {
+function Row({ items, offsetIndex, transform, animate }: { items: Achievement[]; offsetIndex: number; transform: string; animate: boolean }) {
   const tripled = [...items, ...items, ...items];
   return (
-    <div className="flex gap-3 w-max" style={{ transform, willChange: 'transform' }}>
+    <div className="flex gap-3 w-max" style={{ transform, willChange: 'transform', transition: animate ? 'transform 0.5s cubic-bezier(0.25, 0.1, 0.25, 1)' : 'none' }}>
       {tripled.map((a, i) => (
         <Tile key={i} a={a} i={(i % items.length) + offsetIndex} />
       ))}
@@ -58,6 +58,36 @@ function Row({ items, offsetIndex, transform }: { items: Achievement[]; offsetIn
 export default function AchievementsSection() {
   const ref = useRef<HTMLElement>(null);
   const [offset, setOffset] = useState(0);
+  // Manual offset from dragging, swiping, trackpad and the arrow buttons
+  const [drag, setDrag] = useState(0);
+  const [animate, setAnimate] = useState(false);
+  const dragStart = useRef<{ x: number; base: number } | null>(null);
+  const moved = useRef(false);
+  const LIMIT = 1800;
+  const STEP = 432;
+  const clamp = (v: number) => Math.max(-LIMIT, Math.min(LIMIT, v));
+
+  const nudge = (dir: 1 | -1) => {
+    setAnimate(true);
+    setDrag((d) => clamp(d + dir * STEP));
+  };
+
+  const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    dragStart.current = { x: e.clientX, base: drag };
+    moved.current = false;
+    setAnimate(false);
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+  const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (!dragStart.current) return;
+    const dx = e.clientX - dragStart.current.x;
+    if (Math.abs(dx) > 4) moved.current = true;
+    setDrag(clamp(dragStart.current.base + dx));
+  };
+  const onPointerUp = () => {
+    dragStart.current = null;
+  };
 
   useEffect(() => {
     const onScroll = () => {
@@ -75,6 +105,21 @@ export default function AchievementsSection() {
     };
   }, []);
 
+  const trackRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; // leave vertical page scroll alone
+      e.preventDefault();
+      setAnimate(false);
+      setDrag((d) => clamp(d - e.deltaX));
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
     <section id="achievements" ref={ref} className="pt-24 sm:pt-32 md:pt-40 pb-10 overflow-hidden" style={{ background: '#0C0C0C' }}>
       <FadeIn y={40}>
@@ -82,9 +127,44 @@ export default function AchievementsSection() {
           Achievements
         </h2>
       </FadeIn>
-      <div className="flex flex-col gap-3">
-        <Row items={row1} offsetIndex={0} transform={`translateX(${offset - 200}px)`} />
-        <Row items={row2} offsetIndex={1} transform={`translateX(${-(offset - 200)}px)`} />
+      <div
+        ref={trackRef}
+        className="flex flex-col gap-3 cursor-grab active:cursor-grabbing select-none"
+        style={{ touchAction: 'pan-y' }}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
+        onDragStart={(e) => e.preventDefault()}
+        role="region"
+        aria-label="Achievements, drag or use the arrows to browse"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowLeft') nudge(1);
+          if (e.key === 'ArrowRight') nudge(-1);
+        }}
+      >
+        <Row items={row1} offsetIndex={0} animate={animate} transform={`translateX(${offset - 200 + drag}px)`} />
+        <Row items={row2} offsetIndex={1} animate={animate} transform={`translateX(${-(offset - 200) + drag}px)`} />
+      </div>
+      <div className="flex items-center justify-center gap-4 mt-8">
+        <button
+          type="button"
+          onClick={() => nudge(1)}
+          aria-label="Previous achievements"
+          className="w-12 h-12 rounded-full border-2 border-[#D7E2EA] text-[#D7E2EA] flex items-center justify-center transition-colors hover:bg-[#D7E2EA]/10"
+        >
+          <ChevronLeft size={22} />
+        </button>
+        <span className="text-[#D7E2EA]/50 uppercase tracking-widest text-xs">Drag or swipe</span>
+        <button
+          type="button"
+          onClick={() => nudge(-1)}
+          aria-label="Next achievements"
+          className="w-12 h-12 rounded-full border-2 border-[#D7E2EA] text-[#D7E2EA] flex items-center justify-center transition-colors hover:bg-[#D7E2EA]/10"
+        >
+          <ChevronRight size={22} />
+        </button>
       </div>
     </section>
   );
