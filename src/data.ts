@@ -11,6 +11,7 @@ export const profile = {
   email: 'siddhesh30505@gmail.com',
   linkedin: 'https://www.linkedin.com/in/siddhesh-rajgure-7012671a9/',
   resume: './Siddhesh_Rajgure_Resume.pdf',
+  leetcode: 'https://leetcode.com/u/siddheshcoder/',
 };
 
 // Facts shown beside the 3D portrait in the hero

@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, FileText } from 'lucide-react';
+import { Code2, Github, Linkedin, Mail, FileText } from 'lucide-react';
 import FadeIn from '../components/FadeIn';
 import ContactButton from '../components/ContactButton';
 import { profile } from '../data';
@@ -7,6 +7,7 @@ export default function ContactSection() {
   const links = [
     { icon: Github, label: 'GitHub', value: 'Rajguresiddhesh', href: profile.github },
     { icon: Mail, label: 'Email', value: profile.email || 'Add your email', href: profile.email ? `mailto:${profile.email}` : undefined },
+    { icon: Code2, label: 'LeetCode', value: 'siddheshcoder', href: profile.leetcode },
     { icon: Linkedin, label: 'LinkedIn', value: profile.linkedin ? 'Connect' : 'Add your LinkedIn', href: profile.linkedin || undefined },
     { icon: FileText, label: 'Resume', value: profile.resume ? 'View PDF' : 'Add your resume', href: profile.resume || undefined },
   ];
@@ -27,7 +28,7 @@ export default function ContactSection() {
             Open to internships, hackathon teams and freelance builds. Reach out and let&apos;s make something that matters.
           </p>
         </FadeIn>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 w-full">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 w-full">
           {links.map(({ icon: Icon, label, value, href }, i) => {
             const inner = (
               <>
