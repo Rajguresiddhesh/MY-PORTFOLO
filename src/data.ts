@@ -42,12 +42,12 @@ export type Achievement = { value: string; title: string; detail: string; tag: s
 // Scroll-driven slider under the hero. From the resume and the leadership notes.
 export const achievements: Achievement[] = [
   { tag: 'Hackathon', value: '1st', title: 'HackNova 2026 winner', detail: 'Best Social Impact Solution and a ₹10,000 prize in the Food Safety category.', photo: './photos/hacknova-win.webp' },
-  { tag: 'Hackathon', value: 'SIH', title: 'Smart India Hackathon 2026', detail: 'Built LabelLens, a Legal Metrology compliance app checking 26+ rules.' },
+  { tag: 'Hackathon', value: 'SIH', title: 'Smart India Hackathon 2026', detail: 'Built LabelLens, a Legal Metrology compliance app checking 26+ rules.', photo: './photos/sih-talk.webp', focus: 'center 15%' },
   { tag: 'Academics', value: '8.89', title: 'CGPA, B.Tech Computer Science', detail: 'University of Mumbai, with a 9.5 GPA in major subjects.' },
   { tag: 'AI / ML', value: '90%', title: 'Sign recognition accuracy', detail: 'Raised an LSTM + MobileNet ISL model from 70% to 90% accuracy.' },
   { tag: 'Entrance', value: '95.9', title: 'MHT-CET percentile', detail: 'Plus 89.9 percentile in JEE Main.' },
   { tag: 'Leadership', value: '+50%', title: 'IEEE VIT membership growth', detail: 'Grew branch membership by 50% over the previous year as Vice Chairperson.', photo: './photos/ieee-appointment.webp' },
-  { tag: 'Leadership', value: '10+', title: 'IEEE events conducted', detail: 'Technical events organised for the IEEE VIT Student Branch.' },
+  { tag: 'Leadership', value: '10+', title: 'IEEE events conducted', detail: 'Technical events organised for the IEEE VIT Student Branch.', photo: './photos/ieee-events.webp', focus: 'center 35%' },
   { tag: 'Techfest', value: '15+', title: "ALGORHYTHM events", detail: "Ran the college techfest's events as Joint Technical Secretary.", photo: './photos/algorhythm-team.webp', focus: 'center 70%' },
   { tag: 'Leadership', value: '100+', title: 'Student Council core team', detail: 'Led a core team of 100+ members.', photo: './photos/council-team.webp', focus: 'center 45%' },
   { tag: 'Internship', value: '3', title: 'Channels, one AI agent', detail: 'Shipped a LangGraph + RAG chatbot on Telegram, WhatsApp and web at Cloud Counselage.' },
