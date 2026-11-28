@@ -51,7 +51,12 @@ export default function ContactSection() {
           })}
         </div>
         <ContactButton href={profile.email ? `mailto:${profile.email}` : profile.github} label="Say hello" />
-        <p className="text-[#D7E2EA]/40 text-xs uppercase tracking-widest pt-10">
+        <FadeIn y={30} className="pt-10 w-full overflow-hidden">
+          <p className="hero-heading font-black text-center leading-none tracking-tight whitespace-nowrap" style={{ fontSize: 'clamp(2.2rem, 9vw, 150px)' }}>
+            {profile.hashtag}
+          </p>
+        </FadeIn>
+        <p className="text-[#D7E2EA]/40 text-xs uppercase tracking-widest">
           © {new Date().getFullYear()} {profile.fullName}
         </p>
       </div>

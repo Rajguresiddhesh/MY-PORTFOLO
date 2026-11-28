@@ -3,6 +3,7 @@
 export const profile = {
   firstName: 'siddhesh',
   fullName: 'Siddhesh Rajgure',
+  hashtag: '#RaiseUpTheBar',
   tagline: 'a developer driven by building intelligent and impactful software',
   about:
     "I'm Siddhesh Rajgure, an engineering student who builds across the stack, from AI and machine learning pipelines to full-stack web, mobile apps and DevOps. i love turning real problems like street food hygiene, packaging compliance and sign language access into working products. Let's build something incredible together!",
