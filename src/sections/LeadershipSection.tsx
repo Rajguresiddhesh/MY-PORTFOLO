@@ -35,6 +35,14 @@ export default function LeadershipSection() {
               <p className="font-light leading-relaxed max-w-2xl opacity-60" style={{ fontSize: 'clamp(0.85rem, 1.6vw, 1.25rem)' }}>
                 {a.description}
               </p>
+              {a.photo && (
+                <img
+                  src={a.photo}
+                  alt={a.photoAlt ?? ''}
+                  loading="lazy"
+                  className="mt-4 w-full max-w-2xl aspect-[16/10] object-cover rounded-[24px] sm:rounded-[32px]"
+                />
+              )}
             </div>
           </FadeIn>
         ))}

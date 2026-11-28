@@ -21,8 +21,18 @@ function Tile({ a, i }: { a: Achievement; i: number }) {
       className="w-[300px] h-[200px] sm:w-[420px] sm:h-[270px] rounded-2xl flex-none p-6 sm:p-8 flex flex-col justify-between overflow-hidden relative"
       style={{ background: backgrounds[i % backgrounds.length], border: dark ? '1px solid rgba(215,226,234,0.12)' : undefined }}
     >
-      <Trophy className="absolute -right-4 -bottom-4 text-white/[0.06]" size={160} strokeWidth={1} />
-      <span className="self-start rounded-full border border-white/30 text-white/80 px-3 py-0.5 text-[10px] sm:text-xs uppercase tracking-widest">{a.tag}</span>
+      {a.photo ? (
+        <>
+          <img src={a.photo} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+          <div
+            className="absolute inset-0"
+            style={{ background: 'linear-gradient(180deg, rgba(12,12,12,0.25) 0%, rgba(12,12,12,0.55) 45%, rgba(24,1,31,0.92) 100%)' }}
+          />
+        </>
+      ) : (
+        <Trophy className="absolute -right-4 -bottom-4 text-white/[0.06]" size={160} strokeWidth={1} />
+      )}
+      <span className="relative self-start rounded-full border border-white/30 backdrop-blur-sm text-white/80 px-3 py-0.5 text-[10px] sm:text-xs uppercase tracking-widest">{a.tag}</span>
       <div className="relative">
         <div className="font-black leading-none text-white" style={{ fontSize: 'clamp(2.6rem, 5vw, 4.2rem)' }}>
           {a.value}

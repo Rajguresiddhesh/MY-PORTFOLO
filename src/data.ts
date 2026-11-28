@@ -20,19 +20,19 @@ export const IMG = {
   group: 'https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/Group_134-1.2e04f3ce.png',
 };
 
-export type Achievement = { value: string; title: string; detail: string; tag: string };
+export type Achievement = { value: string; title: string; detail: string; tag: string; photo?: string };
 
 // Scroll-driven slider under the hero. From the resume and the leadership notes.
 export const achievements: Achievement[] = [
-  { tag: 'Hackathon', value: '1st', title: 'HackNova National Hackathon', detail: 'First place in the Food Safety category against teams from across India.' },
+  { tag: 'Hackathon', value: '1st', title: 'HackNova 2026 winner', detail: 'Best Social Impact Solution and a ₹10,000 prize in the Food Safety category.', photo: './photos/hacknova-win.webp' },
   { tag: 'Hackathon', value: 'SIH', title: 'Smart India Hackathon 2026', detail: 'Built LabelLens, a Legal Metrology compliance app checking 26+ rules.' },
   { tag: 'Academics', value: '8.89', title: 'CGPA, B.Tech Computer Science', detail: 'University of Mumbai, with a 9.5 GPA in major subjects.' },
   { tag: 'AI / ML', value: '90%', title: 'Sign recognition accuracy', detail: 'Raised an LSTM + MobileNet ISL model from 70% to 90% accuracy.' },
   { tag: 'Entrance', value: '95.9', title: 'MHT-CET percentile', detail: 'Plus 89.9 percentile in JEE Main.' },
-  { tag: 'Leadership', value: '+50%', title: 'IEEE VIT membership growth', detail: 'Grew branch membership by 50% over the previous year as Vice Chairperson.' },
+  { tag: 'Leadership', value: '+50%', title: 'IEEE VIT membership growth', detail: 'Grew branch membership by 50% over the previous year as Vice Chairperson.', photo: './photos/ieee-appointment.webp' },
   { tag: 'Leadership', value: '10+', title: 'IEEE events conducted', detail: 'Technical events organised for the IEEE VIT Student Branch.' },
-  { tag: 'Techfest', value: '15+', title: "ALGORHYTHM events", detail: "Ran the college techfest's events as Joint Technical Secretary." },
-  { tag: 'Leadership', value: '100+', title: 'Student Council core team', detail: 'Led a core team of 100+ members.' },
+  { tag: 'Techfest', value: '15+', title: "ALGORHYTHM events", detail: "Ran the college techfest's events as Joint Technical Secretary.", photo: './photos/algorhythm-team.webp' },
+  { tag: 'Leadership', value: '100+', title: 'Student Council core team', detail: 'Led a core team of 100+ members.', photo: './photos/council-team.webp' },
   { tag: 'Internship', value: '3', title: 'Channels, one AI agent', detail: 'Shipped a LangGraph + RAG chatbot on Telegram, WhatsApp and web at Cloud Counselage.' },
   { tag: 'Testing', value: '60', title: 'Automated backend tests', detail: 'pytest suite for EcoSphere, containerised with Docker Compose.' },
   { tag: 'Data', value: '1,000+', title: 'Sign video dataset', detail: 'Hosted on Microsoft Azure Blob Storage for the ISL interpreter.' },
@@ -172,7 +172,7 @@ export const moreProjects: Repo[] = [
   { name: 'Odoo Apps', description: 'Odoo hackathon project.', language: 'JavaScript', repo: gh('odoo') },
 ];
 
-export type Activity = { role: string; org: string; period?: string; description: string };
+export type Activity = { role: string; org: string; period?: string; description: string; photo?: string; photoAlt?: string };
 
 export const leadership: Activity[] = [
   {
@@ -180,11 +180,15 @@ export const leadership: Activity[] = [
     org: 'IEEE VIT Student Branch',
     description:
       'Conducted 10+ events during the tenure and grew branch membership by 50% over the previous year.',
+    photo: './photos/ieee-appointment.webp',
+    photoAlt: 'Siddhesh receiving the IEEE VIT Student Branch certificate of appointment',
   },
   {
     role: 'Joint Technical Secretary',
     org: 'Student Council',
     description:
       "Led a core team of 100+ members and conducted ALGORHYTHM, the college's technical fest, with 15+ events during the tenure.",
+    photo: './photos/algorhythm-team.webp',
+    photoAlt: 'The ALGORHYTHM techfest core team',
   },
 ];
