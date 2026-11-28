@@ -8,7 +8,7 @@ export default function ContactSection() {
     { icon: Github, label: 'GitHub', value: 'Rajguresiddhesh', href: profile.github },
     { icon: Mail, label: 'Email', value: profile.email || 'Add your email', href: profile.email ? `mailto:${profile.email}` : undefined },
     { icon: Linkedin, label: 'LinkedIn', value: profile.linkedin ? 'Connect' : 'Add your LinkedIn', href: profile.linkedin || undefined },
-    { icon: FileText, label: 'Resume', value: profile.resume ? 'Download' : 'Add your resume', href: profile.resume || undefined },
+    { icon: FileText, label: 'Resume', value: profile.resume ? 'View PDF' : 'Add your resume', href: profile.resume || undefined },
   ];
   return (
     <section

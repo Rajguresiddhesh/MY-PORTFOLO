@@ -7,10 +7,9 @@ export const profile = {
   about:
     "I'm Siddhesh Rajgure, an engineering student who builds across the stack, from AI and machine learning pipelines to full-stack web, mobile apps and DevOps. i love turning real problems like street food hygiene, packaging compliance and sign language access into working products. Let's build something incredible together!",
   github: 'https://github.com/Rajguresiddhesh',
-  // TODO: replace these placeholders with your real details
-  email: '', // e.g. 'you@example.com'
-  linkedin: '', // e.g. 'https://www.linkedin.com/in/your-handle'
-  resume: '', // e.g. link to a hosted PDF
+  email: 'siddhesh30505@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/siddhesh-rajgure-7012671a9/',
+  resume: './Siddhesh_Rajgure_Resume.pdf',
 };
 
 export const IMG = {
