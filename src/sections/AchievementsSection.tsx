@@ -23,7 +23,7 @@ function Tile({ a, i }: { a: Achievement; i: number }) {
     >
       {a.photo ? (
         <>
-          <img src={a.photo} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+          <img src={a.photo} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: a.focus ?? 'center 25%' }} />
           <div
             className="absolute inset-0"
             style={{ background: 'linear-gradient(180deg, rgba(12,12,12,0.25) 0%, rgba(12,12,12,0.55) 45%, rgba(24,1,31,0.92) 100%)' }}

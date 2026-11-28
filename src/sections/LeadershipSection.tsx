@@ -40,6 +40,7 @@ export default function LeadershipSection() {
                   src={a.photo}
                   alt={a.photoAlt ?? ''}
                   loading="lazy"
+                  style={{ objectPosition: a.focus ?? 'center 25%' }}
                   className="mt-4 w-full max-w-2xl aspect-[16/10] object-cover rounded-[24px] sm:rounded-[32px]"
                 />
               )}

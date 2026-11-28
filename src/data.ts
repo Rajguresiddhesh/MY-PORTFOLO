@@ -37,7 +37,7 @@ export const IMG = {
   group: 'https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/Group_134-1.2e04f3ce.png',
 };
 
-export type Achievement = { value: string; title: string; detail: string; tag: string; photo?: string };
+export type Achievement = { value: string; title: string; detail: string; tag: string; photo?: string; focus?: string };
 
 // Scroll-driven slider under the hero. From the resume and the leadership notes.
 export const achievements: Achievement[] = [
@@ -48,8 +48,8 @@ export const achievements: Achievement[] = [
   { tag: 'Entrance', value: '95.9', title: 'MHT-CET percentile', detail: 'Plus 89.9 percentile in JEE Main.' },
   { tag: 'Leadership', value: '+50%', title: 'IEEE VIT membership growth', detail: 'Grew branch membership by 50% over the previous year as Vice Chairperson.', photo: './photos/ieee-appointment.webp' },
   { tag: 'Leadership', value: '10+', title: 'IEEE events conducted', detail: 'Technical events organised for the IEEE VIT Student Branch.' },
-  { tag: 'Techfest', value: '15+', title: "ALGORHYTHM events", detail: "Ran the college techfest's events as Joint Technical Secretary.", photo: './photos/algorhythm-team.webp' },
-  { tag: 'Leadership', value: '100+', title: 'Student Council core team', detail: 'Led a core team of 100+ members.', photo: './photos/council-team.webp' },
+  { tag: 'Techfest', value: '15+', title: "ALGORHYTHM events", detail: "Ran the college techfest's events as Joint Technical Secretary.", photo: './photos/algorhythm-team.webp', focus: 'center 70%' },
+  { tag: 'Leadership', value: '100+', title: 'Student Council core team', detail: 'Led a core team of 100+ members.', photo: './photos/council-team.webp', focus: 'center 45%' },
   { tag: 'Internship', value: '3', title: 'Channels, one AI agent', detail: 'Shipped a LangGraph + RAG chatbot on Telegram, WhatsApp and web at Cloud Counselage.' },
   { tag: 'Testing', value: '60', title: 'Automated backend tests', detail: 'pytest suite for EcoSphere, containerised with Docker Compose.' },
   { tag: 'Data', value: '1,000+', title: 'Sign video dataset', detail: 'Hosted on Microsoft Azure Blob Storage for the ISL interpreter.' },
@@ -189,7 +189,7 @@ export const moreProjects: Repo[] = [
   { name: 'Odoo Apps', description: 'Odoo hackathon project.', language: 'JavaScript', repo: gh('odoo') },
 ];
 
-export type Activity = { role: string; org: string; period?: string; description: string; photo?: string; photoAlt?: string };
+export type Activity = { role: string; org: string; period?: string; description: string; photo?: string; photoAlt?: string; focus?: string };
 
 export const leadership: Activity[] = [
   {
@@ -206,6 +206,7 @@ export const leadership: Activity[] = [
     description:
       "Led a core team of 100+ members and conducted ALGORHYTHM, the college's technical fest, with 15+ events during the tenure.",
     photo: './photos/algorhythm-team.webp',
+    focus: 'center 70%',
     photoAlt: 'The ALGORHYTHM techfest core team',
   },
 ];
