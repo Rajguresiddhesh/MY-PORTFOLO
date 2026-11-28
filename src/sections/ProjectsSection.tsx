@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { Blocks, Github, Hand, Leaf, Scale, ArrowUpRight } from 'lucide-react';
 import FadeIn from '../components/FadeIn';
 import LiveProjectButton from '../components/LiveProjectButton';
@@ -97,6 +97,8 @@ function Card({ project, index, total, progress }: { project: Featured; index: n
 export default function ProjectsSection() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
+  const [showAll, setShowAll] = useState(false);
+  const visible = showAll ? moreProjects : moreProjects.slice(0, 6);
 
   return (
     <section
@@ -126,7 +128,7 @@ export default function ProjectsSection() {
           </a>
         </FadeIn>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-          {moreProjects.map((r, i) => (
+          {visible.map((r, i) => (
             <FadeIn key={r.name} delay={(i % 3) * 0.08} className="rounded-[28px] border border-[#D7E2EA]/20 p-6 flex flex-col gap-3 hover:border-[#D7E2EA]/60 transition-colors">
               <div className="flex items-center justify-between gap-3">
                 <h4 className="text-[#D7E2EA] font-medium uppercase tracking-wide text-base sm:text-lg">{r.name}</h4>
@@ -146,6 +148,17 @@ export default function ProjectsSection() {
             </FadeIn>
           ))}
         </div>
+        {moreProjects.length > 6 && (
+          <div className="flex justify-center mt-8">
+            <button
+              type="button"
+              onClick={() => setShowAll((v) => !v)}
+              className="rounded-full border-2 border-[#D7E2EA] text-[#D7E2EA] px-8 py-3 text-sm uppercase tracking-widest transition-colors hover:bg-[#D7E2EA]/10"
+            >
+              {showAll ? 'Show fewer' : `Show all ${moreProjects.length} projects`}
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

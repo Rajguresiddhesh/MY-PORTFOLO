@@ -6,7 +6,7 @@ export const profile = {
   hashtag: '#RaiseUpTheBar',
   tagline: 'a developer driven by building intelligent and impactful software',
   about:
-    "I'm Siddhesh Rajgure, an engineering student who builds across the stack, from AI and machine learning pipelines to full-stack web, mobile apps and DevOps. i love turning real problems like street food hygiene, packaging compliance and sign language access into working products. Let's build something incredible together!",
+    "I'm Siddhesh Rajgure, a Computer Science student at the University of Mumbai who builds across the stack, from AI and machine learning pipelines to full-stack web, mobile apps and DevOps. i love turning real problems like street food hygiene, packaging compliance and sign language access into working products. Let's build something incredible together!",
   github: 'https://github.com/Rajguresiddhesh',
   email: 'siddhesh30505@gmail.com',
   linkedin: 'https://www.linkedin.com/in/siddhesh-rajgure-7012671a9/',
@@ -32,10 +32,6 @@ export const heroFacts = {
 
 export const IMG = {
   portrait: './siddhesh-3d.webp',
-  moon: 'https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/moon_icon.11395d36.png',
-  object: 'https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/p59_1.4659672e.png',
-  lego: 'https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/lego_icon-1.703bb594.png',
-  group: 'https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/Group_134-1.2e04f3ce.png',
 };
 
 export type Achievement = { value: string; title: string; detail: string; tag: string; photo?: string; focus?: string };
