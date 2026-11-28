@@ -24,7 +24,7 @@ Everything personal is in `src/data.ts`:
 
 ## Sections
 
-Hero, Marquee, About, What I do, Projects, Extracurriculars & Leadership, Contact.
+Hero, About, What I do, Projects, Extracurriculars & Leadership, Contact.
 
 ## Deploy
 
