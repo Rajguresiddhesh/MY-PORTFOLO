@@ -13,6 +13,22 @@ export const profile = {
   resume: './Siddhesh_Rajgure_Resume.pdf',
 };
 
+// Facts shown beside the 3D portrait in the hero
+export const heroFacts = {
+  left: [
+    { label: 'Based in', value: 'Mumbai, India' },
+    { label: 'Studying', value: 'B.Tech Computer Science, University of Mumbai' },
+    { label: 'CGPA', value: '8.89 / 10' },
+    { label: 'Open to', value: '6-month full-time internship' },
+  ],
+  right: [
+    { label: 'HackNova 2026', value: '1st · Best Social Impact' },
+    { label: 'AI Intern', value: 'Cloud Counselage' },
+    { label: 'Vice Chairperson', value: 'IEEE VIT Student Branch' },
+    { label: 'Joint Tech Secretary', value: 'Student Council' },
+  ],
+};
+
 export const IMG = {
   portrait: './siddhesh-3d.webp',
   moon: 'https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/moon_icon.11395d36.png',
@@ -104,8 +120,8 @@ export const featuredProjects: Featured[] = [
     name: 'LabelLens',
     category: 'Smart India Hackathon 2026',
     summary:
-      'AI-powered auditing of packaged goods under the Legal Metrology (Packaged Commodities) Rules, 2011. Scan a label or bar code in the Flutter app and get a statutory compliance report, online through Gemini vision or fully offline through a local OCR and rulebook pipeline.',
-    stack: ['Flutter', 'FastAPI', 'Gemini Vision', 'EBM', 'Supabase'],
+      'AI-powered auditing of packaged goods under the Legal Metrology (Packaged Commodities) Rules, 2011. Scan a label or bar code in the React Native app and get a statutory compliance report, online through Gemini vision or fully offline through a local OCR and rulebook pipeline.',
+    stack: ['React Native', 'FastAPI', 'Gemini Vision', 'EBM', 'Supabase'],
     highlights: ['Hybrid cloud and air-gapped engines', '5-pass adaptive OCR with OpenCV', 'Barcode-first GS1 GTIN verification'],
     stat: { value: '26+', label: 'statutory rule checks' },
     repo: 'https://github.com/httpsaryxn/SIH_2026',
