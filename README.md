@@ -20,11 +20,13 @@ Everything personal is in `src/data.ts`:
 - `services`: the "What I do" list
 - `featuredProjects`: the stacking project cards (your pinned GitHub repos)
 - `moreProjects`: the "More on GitHub" grid
+- `achievements`: the scroll-driven Achievements slider
+- `internships`: the Internships section
 - `leadership`: Extracurriculars & Leadership
 
 ## Sections
 
-Hero, About, What I do, Projects, Extracurriculars & Leadership, Contact.
+Hero, Achievements (scroll slider), About, Internships, What I do, Projects, Extracurriculars & Leadership, Contact.
 
 ## Deploy
 

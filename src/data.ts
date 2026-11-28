@@ -20,6 +20,40 @@ export const IMG = {
   group: 'https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/Group_134-1.2e04f3ce.png',
 };
 
+export type Achievement = { value: string; title: string; detail: string; tag: string };
+
+// Scroll-driven slider under the hero. From the resume and the leadership notes.
+export const achievements: Achievement[] = [
+  { tag: 'Hackathon', value: '1st', title: 'HackNova National Hackathon', detail: 'First place in the Food Safety category against teams from across India.' },
+  { tag: 'Hackathon', value: 'SIH', title: 'Smart India Hackathon 2026', detail: 'Built LabelLens, a Legal Metrology compliance app checking 26+ rules.' },
+  { tag: 'Academics', value: '8.89', title: 'CGPA, B.Tech Computer Science', detail: 'University of Mumbai, with a 9.5 GPA in major subjects.' },
+  { tag: 'AI / ML', value: '90%', title: 'Sign recognition accuracy', detail: 'Raised an LSTM + MobileNet ISL model from 70% to 90% accuracy.' },
+  { tag: 'Entrance', value: '95.9', title: 'MHT-CET percentile', detail: 'Plus 89.9 percentile in JEE Main.' },
+  { tag: 'Leadership', value: '+50%', title: 'IEEE VIT membership growth', detail: 'Grew branch membership by 50% over the previous year as Vice Chairperson.' },
+  { tag: 'Leadership', value: '10+', title: 'IEEE events conducted', detail: 'Technical events organised for the IEEE VIT Student Branch.' },
+  { tag: 'Techfest', value: '15+', title: "ALGORHYTHM events", detail: "Ran the college techfest's events as Joint Technical Secretary." },
+  { tag: 'Leadership', value: '100+', title: 'Student Council core team', detail: 'Led a core team of 100+ members.' },
+  { tag: 'Internship', value: '3', title: 'Channels, one AI agent', detail: 'Shipped a LangGraph + RAG chatbot on Telegram, WhatsApp and web at Cloud Counselage.' },
+  { tag: 'Testing', value: '60', title: 'Automated backend tests', detail: 'pytest suite for EcoSphere, containerised with Docker Compose.' },
+  { tag: 'Data', value: '1,000+', title: 'Sign video dataset', detail: 'Hosted on Microsoft Azure Blob Storage for the ISL interpreter.' },
+];
+
+export type Internship = { role: string; company: string; period: string; stack: string[]; points: string[] };
+
+export const internships: Internship[] = [
+  {
+    role: 'AI Intern',
+    company: 'Cloud Counselage',
+    period: 'Jun 2026 – Sep 2026',
+    stack: ['LangGraph', 'RAG', 'FAISS', 'LLMs', 'Telegram & WhatsApp APIs'],
+    points: [
+      'Launched a multi-platform chatbot answering internship FAQs across 3 channels: Telegram, WhatsApp and a web interface.',
+      'Designed the LangGraph agent logic and conversation flow, automating answers on all 3 channels from 1 shared workflow.',
+      'Implemented a 2-stage RAG pipeline, FAISS semantic retrieval plus LLM generation, for accurate, context-grounded answers.',
+    ],
+  },
+];
+
 export const services = [
   {
     name: 'AI & Machine Learning',
@@ -83,7 +117,7 @@ export const featuredProjects: Featured[] = [
     summary:
       'A full-stack Environmental, Social and Governance management platform for enterprise sustainability reporting, with a live ESG scoring engine, AI carbon forecasting, audit and compliance workflows, and gamified employee engagement.',
     stack: ['Python', 'FastAPI', 'React', 'MongoDB', 'LLaMA 3.3'],
-    highlights: ['Scope 1, 2 and 3 emission tracking', 'AI ESG advisor and carbon forecasts', 'Challenges, XP, badges and leaderboards'],
+    highlights: ['JWT auth with role-based access for 3 roles', '60 automated pytest backend tests', 'Dockerised with Docker Compose'],
     stat: { value: '3', label: 'pillars scored live: E, S and G' },
     repo: gh('EcoSphere'),
     icon: 'leaf',
@@ -91,12 +125,12 @@ export const featuredProjects: Featured[] = [
   },
   {
     name: 'ISL Neutrino',
-    category: 'AI · Accessibility',
+    category: 'Smart India Hackathon · Accessibility',
     summary:
-      'Indian Sign Language translation in Python. An NLP pipeline and a trained text-to-ISL model turn English into sign language video, and a video-to-text module reads gestures back into words.',
-    stack: ['Python', 'NLP', 'Computer Vision'],
-    highlights: ['Text to ISL sign video', 'Gesture video to text', 'Custom ISL gesture dataset'],
-    stat: { value: '2', label: 'way sign language translation' },
+      'A two-way Indian Sign Language translator: sign video to text, and text to sign video using NLP. Shaped by on-ground research at institutes including the Ali Yavar Jung Institute for Divyangjan.',
+    stack: ['React', 'Python', 'TensorFlow', 'Azure'],
+    highlights: ['LSTM + MobileNet on gesture sequences', '1,000+ video dataset on Azure Blob Storage', 'Responsive React frontend'],
+    stat: { value: '90%', label: 'recognition accuracy, up from 70%' },
     repo: gh('isl_neutrino'),
     icon: 'hand',
     gradient: 'linear-gradient(140deg, #0C0C0C 0%, #3A3F4A 40%, #BBCCD7 100%)',

@@ -6,7 +6,7 @@ import { IMG, profile } from '../data';
 const links = [
   { label: 'About', href: '#about' },
   { label: 'Projects', href: '#projects' },
-  { label: 'Leadership', href: '#leadership' },
+  { label: 'Experience', href: '#internships' },
   { label: 'Contact', href: '#contact' },
 ];
 
