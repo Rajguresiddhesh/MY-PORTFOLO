@@ -75,27 +75,27 @@ export const services = [
   {
     name: 'AI & Machine Learning',
     description:
-      'Vision, NLP and RAG pipelines: YOLOv8 symbol detection, explainable boosting models, sign language translation and retrieval-augmented chat.',
+      "I teach machines to read packaging labels, understand sign language and answer questions on their own. From an LSTM + MobileNet model pushed from 70% to 90% accuracy to LangGraph agents running RAG across three platforms, I build AI that ships, not AI that only demos.",
   },
   {
     name: 'Full-Stack Web',
     description:
-      'Fast, modern web apps with React, TypeScript, Node/Express and Spring Boot, from interactive simulators to scroll-driven 3D sites.',
+      'React up front, FastAPI, Node or Spring Boot behind it, and a database designed to hold up. Locked down with JWT and role-based access, backed by automated tests, and quick enough that nobody waits.',
   },
   {
     name: 'Mobile Apps',
     description:
-      'Offline-first Flutter and React Native apps with on-device ML, GPS geofencing, SQLite storage and background services.',
+      "Apps that keep working when the network doesn't. Offline-first React Native and Flutter builds with on-device OCR, GPS geofencing and local storage, made for real streets, parks and shop shelves.",
   },
   {
     name: 'Data Engineering',
     description:
-      'Big data processing with Apache Spark and MLlib: cleaning a million rows, RFM segmentation, churn and revenue prediction, served to dashboards.',
+      "Hand me a million messy rows and I'll hand back answers. Apache Spark pipelines that clean, segment and predict churn and revenue, then serve the results to dashboards in milliseconds.",
   },
   {
     name: 'DevOps & Cloud',
     description:
-      'CI/CD with Jenkins, Docker and Ansible, automated Selenium testing, and deployments on Vercel and Render, plus MCP servers for AI tools.',
+      "Code isn't finished until it's running. Jenkins pipelines, Docker Compose, Ansible and Azure carry my projects from a laptop to production, automatically and the same way every time.",
   },
 ];
 
