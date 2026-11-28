@@ -14,8 +14,7 @@ export const profile = {
 };
 
 export const IMG = {
-  portrait:
-    'https://shrug-person-78902957.figma.site/_components/v2/d24c01ad3a56fc65e942a1f501eb73db42d7cf9a/Rectangle_40443.81459862.png',
+  portrait: './siddhesh.webp',
   moon: 'https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/moon_icon.11395d36.png',
   object: 'https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/p59_1.4659672e.png',
   lego: 'https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/lego_icon-1.703bb594.png',
@@ -83,90 +82,73 @@ export type Featured = {
   stat: { value: string; label: string };
   repo: string;
   live?: string;
-  icon: 'utensils' | 'scale' | 'hand' | 'chart' | 'map' | 'bot';
+  icon: 'scale' | 'leaf' | 'hand' | 'blocks';
   gradient: string;
 };
 
 const gh = (r: string) => `https://github.com/Rajguresiddhesh/${r}`;
 
+// The four repositories pinned on github.com/Rajguresiddhesh
 export const featuredProjects: Featured[] = [
   {
-    name: 'HYGIEAT',
-    category: 'AI · Public Health',
-    summary:
-      'An AI screening layer for street food hygiene. A low-cost camera scores seven hygiene indicators every fifteen minutes so one food safety officer can cover hundreds of carts. The model flags, a human decides.',
-    stack: ['JavaScript', 'Computer Vision', 'HTML / CSS'],
-    highlights: ['Vendor, officer and consumer personas', 'Runs fully offline in the browser', 'Human-in-the-loop review'],
-    stat: { value: '800', label: 'carts per officer it helps cover' },
-    repo: gh('SAAFTHELA'),
-    icon: 'utensils',
-    gradient: 'linear-gradient(140deg, #18011F 0%, #B600A8 45%, #BE4C00 100%)',
-  },
-  {
-    name: 'Legal Metrology ML',
+    name: 'LabelLens',
     category: 'Smart India Hackathon 2026',
     summary:
-      'Checks packaged products against the Legal Metrology (Packaged Commodities) Rules, 2011 from a bar code or label photo. Five layers: OCR and symbol detection, normalisation, an explainable model, a deterministic rulebook and reports.',
-    stack: ['Python', 'YOLOv8', 'EBM', 'Flutter'],
-    highlights: ['GS1 bar code audit', 'Offline Flutter port with ML Kit OCR', 'JSON and PDF compliance reports'],
-    stat: { value: '5', label: 'layer compliance pipeline' },
-    repo: gh('SIH2026'),
+      'AI-powered auditing of packaged goods under the Legal Metrology (Packaged Commodities) Rules, 2011. Scan a label or bar code in the Flutter app and get a statutory compliance report, online through Gemini vision or fully offline through a local OCR and rulebook pipeline.',
+    stack: ['Flutter', 'FastAPI', 'Gemini Vision', 'EBM', 'Supabase'],
+    highlights: ['Hybrid cloud and air-gapped engines', '5-pass adaptive OCR with OpenCV', 'Barcode-first GS1 GTIN verification'],
+    stat: { value: '26+', label: 'statutory rule checks' },
+    repo: 'https://github.com/httpsaryxn/SIH_2026',
     icon: 'scale',
     gradient: 'linear-gradient(140deg, #0B1F4B 0%, #7621B0 55%, #B600A8 100%)',
   },
   {
-    name: 'SignConnect',
+    name: 'EcoSphere',
+    category: 'ESG Platform · Hackathon',
+    summary:
+      'A full-stack Environmental, Social and Governance management platform for enterprise sustainability reporting, with a live ESG scoring engine, AI carbon forecasting, audit and compliance workflows, and gamified employee engagement.',
+    stack: ['Python', 'FastAPI', 'React', 'MongoDB', 'LLaMA 3.3'],
+    highlights: ['Scope 1, 2 and 3 emission tracking', 'AI ESG advisor and carbon forecasts', 'Challenges, XP, badges and leaderboards'],
+    stat: { value: '3', label: 'pillars scored live: E, S and G' },
+    repo: gh('EcoSphere'),
+    icon: 'leaf',
+    gradient: 'linear-gradient(140deg, #18011F 0%, #7621B0 50%, #BE4C00 100%)',
+  },
+  {
+    name: 'ISL Neutrino',
     category: 'AI · Accessibility',
     summary:
-      'A two-way Indian Sign Language interpreter. Speech or text becomes ISL-grammar gloss and a sign video, and signing from a video, webcam or photo becomes an English sentence.',
-    stack: ['Python', 'spaCy', 'Streamlit', 'OpenCV'],
-    highlights: ['Speech, text and webcam input', 'ISL grammar gloss generation', 'CLI plus web app, 43 tests'],
-    stat: { value: '2', label: 'way translation' },
-    repo: gh('isl'),
+      'Indian Sign Language translation in Python. An NLP pipeline and a trained text-to-ISL model turn English into sign language video, and a video-to-text module reads gestures back into words.',
+    stack: ['Python', 'NLP', 'Computer Vision'],
+    highlights: ['Text to ISL sign video', 'Gesture video to text', 'Custom ISL gesture dataset'],
+    stat: { value: '2', label: 'way sign language translation' },
+    repo: gh('isl_neutrino'),
     icon: 'hand',
     gradient: 'linear-gradient(140deg, #0C0C0C 0%, #3A3F4A 40%, #BBCCD7 100%)',
   },
   {
-    name: 'E-Commerce Behaviour Analytics',
-    category: 'Big Data',
+    name: 'CarbonChain',
+    category: 'Final Year Project · Blockchain',
     summary:
-      'Processes over a million real retail transactions with Apache Spark, models churn, next-period spend and revenue with MLlib, and serves a SQLite data mart through an Express API to a React dashboard.',
-    stack: ['Apache Spark', 'MLlib', 'Node / Express', 'React'],
-    highlights: ['RFM, K-Means and FP-Growth', 'Churn and revenue prediction', 'Millisecond serving layer'],
-    stat: { value: '1.07M', label: 'transactions processed' },
-    repo: gh('SCALABLE_ECOMPREDIC'),
-    icon: 'chart',
-    gradient: 'linear-gradient(140deg, #BE4C00 0%, #7621B0 60%, #18011F 100%)',
-  },
-  {
-    name: 'Audio Checkpoints',
-    category: 'Mobile · Android',
-    summary:
-      'Offline GPS-triggered audio for Android. Walk up to a saved checkpoint in a park and its audio plays automatically, once per visit, with no internet connection.',
-    stack: ['React Native', 'Expo', 'MapLibre', 'SQLite'],
-    highlights: ['Geofence engine in pure TypeScript', 'Location foreground service', 'Creator mode for new checkpoints'],
-    stat: { value: '0', label: 'internet needed' },
-    repo: gh('AudioCheckpoint'),
-    icon: 'map',
-    gradient: 'linear-gradient(140deg, #18011F 0%, #7621B0 50%, #BBCCD7 100%)',
-  },
-  {
-    name: 'Weather + GitHub MCP Server',
-    category: 'AI Tools',
-    summary:
-      'A Model Context Protocol server built with FastMCP that gives AI assistants live weather and GitHub issue lookup, with audit logging of every tool call and cloud deployment.',
-    stack: ['Python', 'FastMCP', 'httpx', 'Render'],
-    highlights: ['Local stdio and remote HTTP modes', 'Audit log with latency per call', 'Works with Claude Desktop'],
-    stat: { value: '2', label: 'tools for AI assistants' },
-    repo: gh('weather-github-mcp-server'),
-    icon: 'bot',
-    gradient: 'linear-gradient(140deg, #0B1F4B 0%, #B600A8 60%, #BE4C00 100%)',
+      'A carbon-credit marketplace for Mumbai and Thane with landowner, company and admin portals. Land and carbon analysis is computed on the server, and every credit is backed by a local Hardhat blockchain audit layer.',
+    stack: ['Python', 'FastAPI', 'SQLAlchemy', 'Hardhat'],
+    highlights: ['Three role-based portals', 'Server-side land and carbon analysis', 'On-chain audit trail'],
+    stat: { value: '3', label: 'portals: landowner, company, admin' },
+    repo: 'https://github.com/FinalYearProject-CarbonCredits/CarbonCredits',
+    icon: 'blocks',
+    gradient: 'linear-gradient(140deg, #BE4C00 0%, #B600A8 55%, #18011F 100%)',
   },
 ];
 
 export type Repo = { name: string; description: string; language: string; repo: string; live?: string };
 
 export const moreProjects: Repo[] = [
+  { name: 'HYGIEAT', description: 'AI screening layer for street food hygiene so one officer can cover hundreds of carts.', language: 'JavaScript', repo: gh('SAAFTHELA') },
+  { name: 'SignConnect', description: 'Two-way ISL interpreter: speech or text to sign video, and signing to English.', language: 'Python', repo: gh('isl') },
+  { name: 'E-Commerce Behaviour Analytics', description: 'Spark and MLlib over 1.07M transactions, served to a React dashboard.', language: 'Python', repo: gh('SCALABLE_ECOMPREDIC') },
+  { name: 'Audio Checkpoints', description: 'Offline GPS-triggered audio app for Android with React Native and Expo.', language: 'TypeScript', repo: gh('AudioCheckpoint') },
+  { name: 'Weather + GitHub MCP Server', description: 'FastMCP server giving AI assistants live weather and GitHub issue lookup.', language: 'Python', repo: gh('weather-github-mcp-server') },
+  { name: 'Legal Metrology ML Pipeline', description: 'Five-layer OCR, EBM and rulebook backend behind LabelLens.', language: 'Python', repo: gh('SIH2026') },
   { name: 'Event Registration DevOps', description: 'Spring Boot college event platform with a Jenkins pipeline, Docker, Ansible and Selenium tests.', language: 'Java', repo: gh('Event_Registration_Devops') },
   { name: 'MOCK-UP 3D Drink Site', description: 'Scroll-driven three.js can through five pinned scenes.', language: 'TypeScript', repo: gh('FrontendMock'), live: 'https://frontend-mock-theta.vercel.app' },
   { name: 'RAG Assistant', description: 'Retrieval-augmented generation app.', language: 'TypeScript', repo: gh('RAG'), live: 'https://rag-rouge.vercel.app' },
@@ -181,36 +163,19 @@ export const moreProjects: Repo[] = [
   { name: 'Odoo Apps', description: 'Odoo hackathon project.', language: 'JavaScript', repo: gh('odoo') },
 ];
 
-// PLACEHOLDERS: send your real roles, dates and descriptions to replace these.
-export type Activity = { role: string; org: string; period: string; description: string; placeholder?: boolean };
+export type Activity = { role: string; org: string; period?: string; description: string };
 
 export const leadership: Activity[] = [
   {
-    role: 'Team member',
-    org: 'Smart India Hackathon 2026',
-    period: '2026',
-    description: 'Built the Legal Metrology compliance pipeline and its offline Flutter port with the team. Add your exact role, round and result here.',
-    placeholder: true,
+    role: 'Vice Chairperson',
+    org: 'IEEE VIT Student Branch',
+    description:
+      'Conducted 10+ events during the tenure and grew branch membership by 50% over the previous year.',
   },
   {
-    role: 'Your role here',
-    org: 'CESA',
-    period: 'Year',
-    description: 'You built the CESA event website. Add your position in the association and what you led or organised.',
-    placeholder: true,
-  },
-  {
-    role: 'Leadership role',
-    org: 'Club, society or committee',
-    period: 'Year',
-    description: 'Describe a position of responsibility, the team size, and one result you are proud of.',
-    placeholder: true,
-  },
-  {
-    role: 'Extracurricular activity',
-    org: 'Sport, volunteering, arts, competitions',
-    period: 'Year',
-    description: 'Add hackathons, competitions, volunteering, sports or anything else outside the classroom.',
-    placeholder: true,
+    role: 'Joint Technical Secretary',
+    org: 'Student Council',
+    description:
+      "Led a core team of 100+ members and conducted ALGORHYTHM, the college's technical fest, with 15+ events during the tenure.",
   },
 ];

@@ -15,12 +15,12 @@ npm run preview  # serve the build
 
 Everything personal is in `src/data.ts`:
 
-- `profile`: name, tagline, about text, GitHub, and **email / LinkedIn / resume (empty placeholders, fill these in)**
+- `profile`: name, tagline, about text, GitHub, and email, LinkedIn and resume (empty placeholders, fill these in)
 - `IMG.portrait`: the hero image (swap in your own photo, ideally a cut-out PNG with a transparent background)
 - `services`: the "What I do" list
-- `featuredProjects`: the six stacking project cards (from your GitHub)
+- `featuredProjects`: the stacking project cards (your pinned GitHub repos)
 - `moreProjects`: the "More on GitHub" grid
-- `leadership`: **Extracurriculars & Leadership, currently placeholders**
+- `leadership`: Extracurriculars & Leadership
 
 ## Sections
 

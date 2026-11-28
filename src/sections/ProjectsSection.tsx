@@ -1,17 +1,15 @@
 import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import { useRef } from 'react';
-import { Bot, BarChart3, Github, Hand, MapPin, Scale, UtensilsCrossed, ArrowUpRight } from 'lucide-react';
+import { Blocks, Github, Hand, Leaf, Scale, ArrowUpRight } from 'lucide-react';
 import FadeIn from '../components/FadeIn';
 import LiveProjectButton from '../components/LiveProjectButton';
 import { featuredProjects, moreProjects, profile, type Featured } from '../data';
 
 const icons = {
-  utensils: UtensilsCrossed,
   scale: Scale,
+  leaf: Leaf,
   hand: Hand,
-  chart: BarChart3,
-  map: MapPin,
-  bot: Bot,
+  blocks: Blocks,
 };
 
 const radius = 'rounded-[40px] sm:rounded-[50px] md:rounded-[60px]';

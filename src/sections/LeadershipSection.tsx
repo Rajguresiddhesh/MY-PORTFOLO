@@ -1,4 +1,4 @@
-import { Award } from 'lucide-react';
+import { Award, Cpu } from 'lucide-react';
 import FadeIn from '../components/FadeIn';
 import { leadership } from '../data';
 
@@ -23,23 +23,18 @@ export default function LeadershipSection() {
               className="w-14 h-14 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-full flex items-center justify-center"
               style={{ background: 'linear-gradient(123deg, #18011F 7%, #B600A8 37%, #7621B0 72%, #BE4C00 100%)' }}
             >
-              <Award className="text-white w-7 h-7 sm:w-10 sm:h-10" strokeWidth={1.5} />
+              {i === 0 ? <Cpu className="text-white w-7 h-7 sm:w-10 sm:h-10" strokeWidth={1.5} /> : <Award className="text-white w-7 h-7 sm:w-10 sm:h-10" strokeWidth={1.5} />}
             </div>
             <div className="flex flex-col gap-2 text-[#0C0C0C]">
               <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                 <h3 className="font-medium uppercase" style={{ fontSize: 'clamp(1rem, 2.2vw, 2.1rem)' }}>
                   {a.role} <span className="opacity-50">· {a.org}</span>
                 </h3>
-                <span className="uppercase tracking-widest text-xs sm:text-sm opacity-60">{a.period}</span>
+                {a.period && <span className="uppercase tracking-widest text-xs sm:text-sm opacity-60">{a.period}</span>}
               </div>
               <p className="font-light leading-relaxed max-w-2xl opacity-60" style={{ fontSize: 'clamp(0.85rem, 1.6vw, 1.25rem)' }}>
                 {a.description}
               </p>
-              {a.placeholder && (
-                <span className="self-start rounded-full border border-dashed border-[#B600A8] text-[#B600A8] px-3 py-0.5 text-[10px] sm:text-xs uppercase tracking-widest">
-                  Placeholder
-                </span>
-              )}
             </div>
           </FadeIn>
         ))}
