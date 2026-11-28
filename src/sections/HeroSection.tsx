@@ -47,10 +47,32 @@ export default function HeroSection() {
         </FadeIn>
       </div>
 
-      <div className="absolute left-1/2 -translate-x-1/2 z-10 top-1/2 -translate-y-1/2 sm:top-auto sm:translate-y-0 sm:bottom-0 w-[280px] sm:w-[360px] md:w-[440px] lg:w-[520px]">
+      <div className="absolute left-1/2 top-[54%] sm:top-[56%] -translate-x-1/2 -translate-y-1/2 z-10 w-[230px] sm:w-[290px] md:w-[350px] lg:w-[410px]">
+        {/* Glow in the site's accent gradient so the render sits in the scene */}
+        <div
+          aria-hidden
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] aspect-square rounded-full pointer-events-none"
+          style={{
+            background:
+              'radial-gradient(circle at 50% 45%, rgba(182, 0, 168, 0.38) 0%, rgba(118, 33, 176, 0.24) 32%, rgba(190, 76, 0, 0.12) 52%, rgba(12, 12, 12, 0) 70%)',
+            filter: 'blur(20px)',
+          }}
+        />
+        <div
+          aria-hidden
+          className="absolute left-1/2 -bottom-[6%] -translate-x-1/2 w-[70%] h-[8%] rounded-[50%] pointer-events-none"
+          style={{ background: 'radial-gradient(ellipse at center, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0) 70%)', filter: 'blur(6px)' }}
+        />
         <FadeIn delay={0.6} y={30}>
           <Magnet padding={150} strength={3} activeTransition="transform 0.3s ease-out" inactiveTransition="transform 0.6s ease-in-out">
-            <img src={IMG.portrait} alt={`${profile.fullName} portrait`} className="w-full h-auto block select-none" draggable={false} onError={(e) => (e.currentTarget.style.visibility = 'hidden')} />
+            <img
+              src={IMG.portrait}
+              alt={`${profile.fullName}, 3D portrait`}
+              className="hero-float relative w-full h-auto block select-none"
+              style={{ filter: 'drop-shadow(0 0 28px rgba(182, 0, 168, 0.35)) drop-shadow(0 24px 40px rgba(0, 0, 0, 0.6))' }}
+              draggable={false}
+              onError={(e) => (e.currentTarget.style.visibility = 'hidden')}
+            />
           </Magnet>
         </FadeIn>
       </div>
