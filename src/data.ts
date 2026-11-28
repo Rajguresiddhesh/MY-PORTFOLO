@@ -6,7 +6,7 @@ export const profile = {
   hashtag: '#RaiseUpTheBar',
   tagline: 'a developer driven by building intelligent and impactful software',
   about:
-    "I'm Siddhesh Rajgure, a Computer Science student at the University of Mumbai who builds across the stack, from AI and machine learning pipelines to full-stack web, mobile apps and DevOps. i love turning real problems like street food hygiene, packaging compliance and sign language access into working products. Let's build something incredible together!",
+    "I'm Siddhesh Rajgure, a Computer Science student at the University of Mumbai who builds across the stack, from AI and machine learning pipelines to full-stack web, mobile apps and DevOps. I love turning real problems like street food hygiene, packaging compliance and sign language access into working products. Let's build something incredible together!",
   github: 'https://github.com/Rajguresiddhesh',
   email: 'siddhesh30505@gmail.com',
   linkedin: 'https://www.linkedin.com/in/siddhesh-rajgure-7012671a9/',
@@ -34,22 +34,18 @@ export const IMG = {
   portrait: './siddhesh-3d.webp',
 };
 
-export type Achievement = { value: string; title: string; detail: string; tag: string; photo?: string; focus?: string };
+export type Achievement = { value: string; title: string; detail: string; tag: string; photo?: string; alt?: string; focus?: string };
 
 // Scroll-driven slider under the hero. From the resume and the leadership notes.
 export const achievements: Achievement[] = [
-  { tag: 'Hackathon', value: '1st', title: 'HackNova 2026 winner', detail: 'Best Social Impact Solution and a ₹10,000 prize in the Food Safety category.', photo: './photos/hacknova-win.webp' },
-  { tag: 'Hackathon', value: 'SIH', title: 'Smart India Hackathon 2026', detail: 'Built LabelLens, a Legal Metrology compliance app checking 26+ rules.', photo: './photos/sih-talk.webp', focus: 'center 15%' },
+  { tag: 'Hackathon', value: '1st', title: 'HackNova 2026 winner', detail: 'Best Social Impact Solution and a ₹10,000 prize in the Food Safety category.', photo: './photos/hacknova-win.webp', alt: 'Siddhesh and team holding the HackNova 2026 Best Social Impact Solution cheque' },
+  { tag: 'Hackathon', value: 'SIH', title: 'Smart India Hackathon 2026', detail: 'Built LabelLens, a Legal Metrology compliance app checking 26+ rules.', photo: './photos/sih-talk.webp', alt: 'Siddhesh speaking at a Smart India Hackathon session', focus: 'center 15%' },
   { tag: 'Academics', value: '8.89', title: 'CGPA, B.Tech Computer Science', detail: 'University of Mumbai, with a 9.5 GPA in major subjects.' },
   { tag: 'AI / ML', value: '90%', title: 'Sign recognition accuracy', detail: 'Raised an LSTM + MobileNet ISL model from 70% to 90% accuracy.' },
   { tag: 'Entrance', value: '95.9', title: 'MHT-CET percentile', detail: 'Plus 89.9 percentile in JEE Main.' },
-  { tag: 'Leadership', value: '+50%', title: 'IEEE VIT membership growth', detail: 'Grew branch membership by 50% over the previous year as Vice Chairperson.', photo: './photos/ieee-appointment.webp' },
-  { tag: 'Leadership', value: '10+', title: 'IEEE events conducted', detail: 'Technical events organised for the IEEE VIT Student Branch.', photo: './photos/ieee-events.webp', focus: 'center 35%' },
-  { tag: 'Techfest', value: '15+', title: "ALGORHYTHM events", detail: "Ran the college techfest's events as Joint Technical Secretary.", photo: './photos/algorhythm-team.webp', focus: 'center 70%' },
-  { tag: 'Leadership', value: '100+', title: 'Student Council core team', detail: 'Led a core team of 100+ members.', photo: './photos/council-team.webp', focus: 'center 45%' },
+  { tag: 'Leadership', value: '10+', title: 'IEEE events conducted', detail: 'Organised for the IEEE VIT Student Branch, growing membership by 50%.', photo: './photos/ieee-events.webp', alt: 'IEEE VIT Student Branch team at one of its events', focus: 'center 35%' },
+  { tag: 'Leadership', value: '100+', title: 'Student Council core team', detail: 'Led the core team that ran ALGORHYTHM, the college techfest, with 15+ events.', photo: './photos/council-team.webp', alt: 'Student Council core team group photo', focus: 'center 45%' },
   { tag: 'Internship', value: '3', title: 'Channels, one AI agent', detail: 'Shipped a LangGraph + RAG chatbot on Telegram, WhatsApp and web at Cloud Counselage.' },
-  { tag: 'Testing', value: '60', title: 'Automated backend tests', detail: 'pytest suite for EcoSphere, containerised with Docker Compose.' },
-  { tag: 'Data', value: '1,000+', title: 'Sign video dataset', detail: 'Hosted on Microsoft Azure Blob Storage for the ISL interpreter.' },
 ];
 
 export type Internship = { role: string; company: string; period: string; stack: string[]; points: string[] };
@@ -115,11 +111,15 @@ const gh = (r: string) => `https://github.com/Rajguresiddhesh/${r}`;
 export const featuredProjects: Featured[] = [
   {
     name: 'LabelLens',
-    category: 'Smart India Hackathon 2026',
+    category: 'Team project · Smart India Hackathon 2026',
     summary:
       'AI-powered auditing of packaged goods under the Legal Metrology (Packaged Commodities) Rules, 2011. Scan a label or bar code in the React Native app and get a statutory compliance report, online through Gemini vision or fully offline through a local OCR and rulebook pipeline.',
     stack: ['React Native', 'FastAPI', 'Gemini Vision', 'EBM', 'Supabase'],
-    highlights: ['Hybrid cloud and air-gapped engines', '5-pass adaptive OCR with OpenCV', 'Barcode-first GS1 GTIN verification'],
+    highlights: [
+      'My part: integrated Supabase auth with row-level security and the FastAPI scan service',
+      'Architected the 4-stage scan pipeline: OCR, GS1 barcode lookup, rule engine, Gemini Vision',
+      'Solved curved, transparent, glare and low-contrast packaging cases',
+    ],
     stat: { value: '26+', label: 'statutory rule checks' },
     repo: 'https://github.com/httpsaryxn/SIH_2026',
     icon: 'scale',
@@ -127,7 +127,7 @@ export const featuredProjects: Featured[] = [
   },
   {
     name: 'EcoSphere',
-    category: 'ESG Platform · Hackathon',
+    category: 'Hackathon · Team of 2',
     summary:
       'A full-stack Environmental, Social and Governance management platform for enterprise sustainability reporting, with a live ESG scoring engine, AI carbon forecasting, audit and compliance workflows, and gamified employee engagement.',
     stack: ['Python', 'FastAPI', 'React', 'MongoDB', 'LLaMA 3.3'],
@@ -180,10 +180,6 @@ export const moreProjects: Repo[] = [
   { name: 'Memory Craft Visualizer', description: 'Interactive memory allocation playground.', language: 'TypeScript', repo: gh('memory-craft-visualizer'), live: 'https://memory-craft-visualizer.vercel.app' },
   { name: 'Neon Battle Pong', description: 'Neon-styled two-player pong in the browser.', language: 'TypeScript', repo: gh('neon-battle-pong'), live: 'https://neon-battle-pong.vercel.app' },
   { name: 'CESA Event', description: 'Event website for CESA.', language: 'CSS', repo: gh('CESAevent'), live: 'https://ces-aevent.vercel.app' },
-  { name: 'Power Consumption IoT', description: 'IoT power consumption monitoring.', language: 'Python', repo: gh('PowerConsumptionIoT') },
-  { name: 'MediConnect', description: 'Healthcare connection web project.', language: 'HTML', repo: gh('MediConnectProject') },
-  { name: 'MyHeart', description: 'Heart health website.', language: 'HTML', repo: gh('MyHeart') },
-  { name: 'Odoo Apps', description: 'Odoo hackathon project.', language: 'JavaScript', repo: gh('odoo') },
 ];
 
 export type Activity = { role: string; org: string; period?: string; description: string; photo?: string; photoAlt?: string; focus?: string };

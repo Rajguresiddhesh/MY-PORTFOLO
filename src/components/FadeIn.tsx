@@ -10,6 +10,7 @@ type FadeInProps = {
   y?: number;
   className?: string;
   style?: CSSProperties;
+  immediate?: boolean;
   [key: string]: unknown;
 };
 
@@ -22,6 +23,7 @@ export default function FadeIn({
   y = 30,
   className,
   style,
+  immediate = false,
   ...rest
 }: FadeInProps) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -29,8 +31,9 @@ export default function FadeIn({
   return (
     <MotionTag
       initial={{ opacity: 0, x, y }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, margin: '50px', amount: 0 }}
+      {...(immediate
+        ? { animate: { opacity: 1, x: 0, y: 0 } }
+        : { whileInView: { opacity: 1, x: 0, y: 0 }, viewport: { once: true, margin: '50px', amount: 0 } })}
       transition={{ delay, duration, ease: [0.25, 0.1, 0.25, 1] }}
       className={className}
       style={style}

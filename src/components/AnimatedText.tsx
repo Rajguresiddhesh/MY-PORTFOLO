@@ -21,6 +21,8 @@ export default function AnimatedText({ text, className, style }: { text: string;
   let index = 0;
   return (
     <p ref={ref} className={className} style={style}>
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">
       {words.map((word, wi) => {
         const chars = word.split('').map((c) => {
           const start = index / total;
@@ -36,6 +38,7 @@ export default function AnimatedText({ text, className, style }: { text: string;
           </span>
         );
       })}
+      </span>
     </p>
   );
 }

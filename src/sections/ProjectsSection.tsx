@@ -39,7 +39,7 @@ function Card({ project, index, total, progress }: { project: Featured; index: n
               </h3>
             </div>
           </div>
-          <LiveProjectButton href={project.live ?? project.repo} label={project.live ? 'Live Project' : 'View Code'} />
+          <LiveProjectButton href={project.live ?? project.repo} label={project.live ? 'Live Project' : project.repo.includes('/Rajguresiddhesh/') ? 'View Code' : 'Team Repo'} />
         </div>
 
         {/* Bottom row: two-column grid */}

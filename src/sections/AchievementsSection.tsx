@@ -14,16 +14,17 @@ const backgrounds = [
   'linear-gradient(135deg, #1B1D22 0%, #3A3F4A 100%)',
 ];
 
-function Tile({ a, i }: { a: Achievement; i: number }) {
+function Tile({ a, i, copy }: { a: Achievement; i: number; copy: boolean }) {
   const dark = i % 2 === 1;
   return (
     <div
+      aria-hidden={copy || undefined}
       className="w-[300px] h-[200px] sm:w-[420px] sm:h-[270px] rounded-2xl flex-none p-6 sm:p-8 flex flex-col justify-between overflow-hidden relative"
       style={{ background: backgrounds[i % backgrounds.length], border: dark ? '1px solid rgba(215,226,234,0.12)' : undefined }}
     >
       {a.photo ? (
         <>
-          <img src={a.photo} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: a.focus ?? 'center 25%' }} />
+          <img src={a.photo} alt={copy ? '' : a.alt ?? ''} loading="lazy" className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: a.focus ?? 'center 25%' }} />
           <div
             className="absolute inset-0"
             style={{ background: 'linear-gradient(180deg, rgba(12,12,12,0.05) 0%, rgba(12,12,12,0.2) 35%, rgba(12,12,12,0.7) 65%, rgba(24,1,31,0.95) 100%)' }}
@@ -49,7 +50,7 @@ function Row({ items, offsetIndex, transform, animate }: { items: Achievement[];
   return (
     <div className="flex gap-3 w-max" style={{ transform, willChange: 'transform', transition: animate ? 'transform 0.5s cubic-bezier(0.25, 0.1, 0.25, 1)' : 'none' }}>
       {tripled.map((a, i) => (
-        <Tile key={i} a={a} i={(i % items.length) + offsetIndex} />
+        <Tile key={i} a={a} i={(i % items.length) + offsetIndex} copy={i >= items.length} />
       ))}
     </div>
   );

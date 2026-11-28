@@ -31,7 +31,7 @@ function Facts({ items, align, delay }: { items: { label: string; value: string 
 export default function HeroSection() {
   return (
     <section className="relative min-h-screen md:h-screen flex flex-col" style={{ overflowX: 'clip' }}>
-      <FadeIn as="nav" delay={0} y={-20} className="flex justify-between px-6 md:px-10 pt-6 md:pt-8 relative z-20">
+      <FadeIn as="nav" immediate delay={0} y={-20} className="flex justify-between px-6 md:px-10 pt-6 md:pt-8 relative z-20">
         {links.map((l) => (
           <a
             key={l.label}
@@ -44,8 +44,8 @@ export default function HeroSection() {
       </FadeIn>
 
       <div className="overflow-hidden">
-        <FadeIn delay={0.15} y={40}>
-          <h1 className="hero-heading font-black uppercase tracking-tight leading-none whitespace-nowrap w-full text-center text-[10.5vw] sm:text-[11vw] md:text-[12vw] lg:text-[12.5vw] mt-6 sm:mt-4 md:-mt-3">
+        <FadeIn immediate delay={0.15} y={40}>
+          <h1 className="hero-heading font-black uppercase tracking-tight leading-none whitespace-nowrap w-full text-center text-[11.5vw] sm:text-[11vw] md:text-[12vw] lg:text-[12.5vw] mt-5 sm:mt-4 md:-mt-3">
             Hi, i&apos;m {profile.firstName}
           </h1>
         </FadeIn>
@@ -72,7 +72,7 @@ export default function HeroSection() {
             className="absolute left-1/2 -bottom-[6%] -translate-x-1/2 w-[70%] h-[8%] rounded-[50%] pointer-events-none"
             style={{ background: 'radial-gradient(ellipse at center, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0) 70%)', filter: 'blur(6px)' }}
           />
-          <FadeIn delay={0.6} y={30}>
+          <FadeIn immediate delay={0.6} y={30}>
             <Magnet padding={120} strength={4} activeTransition="transform 0.3s ease-out" inactiveTransition="transform 0.6s ease-in-out">
               <img
                 src={IMG.portrait}
